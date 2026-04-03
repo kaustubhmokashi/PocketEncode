@@ -1,0 +1,17 @@
+{
+  "name": "mp4-compressor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local video to MP4 converter with compression controls",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@ffmpeg/core": "^0.12.6",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@ffmpeg/util": "^0.12.1"
+  }
+}

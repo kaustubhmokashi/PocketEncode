@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MP4 Compressor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">PocketEncode</p>
+          <h1>Convert any video to MP4.</h1>
+          <p class="lede">
+            A guided four-step flow for upload, compression setup, conversion,
+            and download. Everything stays local in your browser.
+          </p>
+        </div>
+        <div class="hero-status">
+          <div class="status-chip" id="engineBadge">Preparing local engine</div>
+          <p class="status-copy" id="globalBanner">
+            The bundled FFmpeg engine is warming up in the background.
+          </p>
+        </div>
+      </header>
+
+      <nav class="stepper" aria-label="Workflow steps">
+        <button class="step-tab" type="button" data-step-target="1">
+          <span class="step-number">01</span>
+          <span class="step-label">Upload</span>
+        </button>
+        <button class="step-tab" type="button" data-step-target="2">
+          <span class="step-number">02</span>
+          <span class="step-label">Settings</span>
+        </button>
+        <button class="step-tab" type="button" data-step-target="3">
+          <span class="step-number">03</span>
+          <span class="step-label">Conversion</span>
+        </button>
+        <button class="step-tab" type="button" data-step-target="4">
+          <span class="step-number">04</span>
+          <span class="step-label">Download</span>
+        </button>
+      </nav>
+
+      <section class="step-panel" data-step-panel="1">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 1</p>
+            <h2>Upload videos</h2>
+          </div>
+          <p class="panel-note">
+            Add one or more files like MOV, MPV, MP4, AVI, MKV, WEBM, MPG,
+            MPEG, and more.
+          </p>
+        </div>
+
+        <label class="dropzone" id="dropzone">
+          <input
+            type="file"
+            id="fileInput"
+            accept="video/*,.mov,.mp4,.mpv,.m4v,.avi,.mkv,.webm,.mpeg,.mpg,.wmv,.flv,.3gp"
+            multiple
+          />
+          <span class="drop-title">Drop files here or click to browse</span>
+          <span class="drop-subtitle">
+            Files are staged locally and prepared for MP4 conversion.
+          </span>
+        </label>
+
+        <div class="list-head">
+          <h3>Selected files</h3>
+          <p id="uploadCount">No files added yet.</p>
+        </div>
+        <div class="stack-list" id="uploadList"></div>
+
+        <div class="panel-actions">
+          <button type="button" class="ghost" id="clearButton">Clear</button>
+          <button type="button" class="primary" id="toSettingsButton">
+            Next: Settings
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="2" hidden>
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 2</p>
+            <h2>Choose compression settings</h2>
+          </div>
+          <p class="panel-note">
+            Tune the size and quality you want before conversion starts.
+          </p>
+        </div>
+
+        <div class="settings-layout">
+          <form class="controls-card" id="controlsForm">
+            <label class="field">
+              <span>Output name suffix</span>
+              <input type="text" id="suffix" value="-compressed" maxlength="30" />
+            </label>
+
+            <div class="field-grid">
+              <label class="field">
+                <span>Video quality</span>
+                <select id="quality">
+                  <option value="20">High quality, larger file</option>
+                  <option value="24" selected>Balanced</option>
+                  <option value="28">Smaller file</option>
+                  <option value="32">Aggressive compression</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Encoding speed</span>
+                <select id="preset">
+                  <option value="veryfast">Very fast</option>
+                  <option value="faster">Faster</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="slow">Slow, better compression</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Max resolution</span>
+                <select id="resolution">
+                  <option value="keep" selected>Keep original</option>
+                  <option value="1080">1080p</option>
+                  <option value="720">720p</option>
+                  <option value="480">480p</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Frame rate</span>
+                <select id="fps">
+                  <option value="keep" selected>Keep original</option>
+                  <option value="30">30 fps</option>
+                  <option value="24">24 fps</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Audio bitrate</span>
+                <select id="audioBitrate">
+                  <option value="192k">192 kbps</option>
+                  <option value="128k" selected>128 kbps</option>
+                  <option value="96k">96 kbps</option>
+                  <option value="64k">64 kbps</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Compatibility</span>
+                <select id="compatibility">
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="high">Higher quality</option>
+                  <option value="small">Smaller file</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field checkbox-field">
+              <input type="checkbox" id="stripAudio" />
+              <span>Remove audio for the smallest possible output</span>
+            </label>
+          </form>
+
+          <aside class="estimate-card">
+            <p class="panel-kicker">Estimate</p>
+            <div class="estimate-hero">
+              <div>
+                <span class="estimate-label">Estimated total output</span>
+                <strong id="estimatedTotal">0 B</strong>
+              </div>
+              <div>
+                <span class="estimate-label">Expected savings</span>
+                <strong id="estimatedSavings">0%</strong>
+              </div>
+            </div>
+            <p class="estimate-note">
+              This is an estimate based on duration, resolution, and your
+              chosen compression settings. Real output can vary by scene
+              complexity and source codec.
+            </p>
+            <div class="stack-list compact" id="estimateList"></div>
+          </aside>
+        </div>
+
+        <div class="panel-actions">
+          <button type="button" class="ghost" id="backToUploadButton">
+            Back
+          </button>
+          <button type="button" class="primary" id="startConversionButton">
+            Start Conversion
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="3" hidden>
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 3</p>
+            <h2>Conversion loader</h2>
+          </div>
+          <p class="panel-note" id="conversionSummary">
+            Waiting to begin conversion.
+          </p>
+        </div>
+
+        <div class="loader-card">
+          <div class="loader-line">
+            <span>Engine status</span>
+            <strong id="engineStatus">Preparing local engine</strong>
+          </div>
+          <div class="loader-line">
+            <span>Current stage</span>
+            <strong id="globalStatus">Waiting for files.</strong>
+          </div>
+        </div>
+
+        <div class="stack-list" id="queueList"></div>
+
+        <div class="panel-actions">
+          <button type="button" class="ghost" id="backToSettingsButton">
+            Back
+          </button>
+          <button type="button" class="primary" id="toDownloadsButton" disabled>
+            View Downloads
+          </button>
+        </div>
+      </section>
+
+      <section class="step-panel" data-step-panel="4" hidden>
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Step 4</p>
+            <h2>Download outputs</h2>
+          </div>
+          <p class="panel-note" id="outputSummary">
+            Your converted MP4 files will appear here.
+          </p>
+        </div>
+
+        <div class="result-summary">
+          <div class="result-metric">
+            <span>Total original size</span>
+            <strong id="resultOriginalTotal">0 B</strong>
+          </div>
+          <div class="result-metric">
+            <span>Total MP4 size</span>
+            <strong id="resultOutputTotal">0 B</strong>
+          </div>
+          <div class="result-metric">
+            <span>Saved</span>
+            <strong id="resultSavedTotal">0%</strong>
+          </div>
+        </div>
+
+        <div class="stack-list" id="downloadList"></div>
+
+        <div class="panel-actions">
+          <button type="button" class="ghost" id="backToConversionButton">
+            Back
+          </button>
+          <button type="button" class="primary" id="restartButton">
+            Convert More Files
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./node_modules/@ffmpeg/util/dist/umd/index.js"></script>
+    <script src="./node_modules/@ffmpeg/ffmpeg/dist/umd/ffmpeg.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
